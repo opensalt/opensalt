@@ -61,12 +61,12 @@
   },
   "overrides": {
     "katex": "^0.19.1",
-    "glob": "^14.0.3",
+    "glob": "^14.0.9",
     "minimatch": "^11.0.4"
   },
   "resolutions": {
     "katex": "^0.19.1",
-    "glob": "^14.0.3",
+    "glob": "^14.0.9",
     "minimatch": "^11.0.4"
   }
 }
