@@ -320,7 +320,7 @@ final class ExcelImport
         if (array_key_exists($fields['originNodeIdentifier'], $items)) {
             $association->setOrigin($items[$fields['originNodeIdentifier']]);
         } else {
-            $ref = 'data:text/x-ref-unresolved,'.$fields['originNodeIdentifier'];
+            $ref = $this->getAssociationNodeUri($fields['originNodeURI'], $fields['originNodeIdentifier']);
             $association->setOrigin($ref, $fields['originNodeIdentifier']);
         }
 
@@ -330,7 +330,7 @@ final class ExcelImport
             $items[$item->getIdentifier()] = $item;
             $association->setDestination($item);
         } else {
-            $ref = 'data:text/x-ref-unresolved,'.$fields['destinationNodeIdentifier'];
+            $ref = $this->getAssociationNodeUri($fields['destinationNodeURI'], $fields['destinationNodeIdentifier']);
             $association->setDestination($ref, $fields['destinationNodeIdentifier']);
         }
 
@@ -348,6 +348,15 @@ final class ExcelImport
         $this->entityManager->persist($association);
 
         return $association;
+    }
+
+    private function getAssociationNodeUri(?string $uri, ?string $identifier): string
+    {
+        if (null !== $uri && 1 === preg_match('#^https?://#i', $uri) && false !== filter_var($uri, FILTER_VALIDATE_URL)) {
+            return $uri;
+        }
+
+        return 'data:text/x-ref-unresolved,'.$identifier;
     }
 
     private function getCellValueOrNull(Worksheet $sheet, int $col, int $row): ?string

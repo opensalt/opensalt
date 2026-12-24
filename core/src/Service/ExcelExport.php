@@ -260,7 +260,7 @@ final class ExcelExport
     {
         $columns = [
             'A' => '[identifier]',
-            'B' => '[originNodeURI]',
+            'B' => '[originNodeUri]',
             'C' => '[originNodeIdentifier]',
             'D' => '[originLsItem][humanCodingScheme]',
             'E' => '[type]',

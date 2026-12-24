@@ -123,3 +123,7 @@ Other Docs
 ----------
 
 - [User Management Commands](./core/docs/Commands.md)
+
+In the Excel `CF Association` sheet, the `originNodeURI` and
+`destinationNodeURI` columns preserve HTTP(S) links for endpoints that the
+importer cannot resolve locally.
